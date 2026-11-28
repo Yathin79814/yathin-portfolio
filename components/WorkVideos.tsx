@@ -219,34 +219,36 @@ const ReelCard = ({
   onClick: () => void;
 }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [isHovered, setIsHovered] = useState(false);
+  const [previewMuted, setPreviewMuted] = useState(true);
 
-  useEffect(() => {
+  // Cover image by default; only the hovered reel decodes video, so scrolling past the grid stays light
+  const handleEnter = () => {
+    setIsHovered(true);
     const el = videoRef.current;
     if (!el) return;
+    el.muted = true;
+    setPreviewMuted(true);
+    el.play().catch(() => {});
+  };
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            if (el.paused) {
-              el.play().catch(() => {});
-            }
-          } else {
-            if (!el.paused) {
-              el.pause();
-            }
-          }
-        });
-      },
-      { threshold: 0.15 }
-    );
+  const handleLeave = () => {
+    setIsHovered(false);
+    const el = videoRef.current;
+    if (!el) return;
+    el.pause();
+    el.muted = true;
+    setPreviewMuted(true);
+    el.load(); // resets back to the poster frame
+  };
 
-    observer.observe(el);
-
-    return () => {
-      observer.disconnect();
-    };
-  }, [video.src]);
+  const togglePreviewMute = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    const el = videoRef.current;
+    if (!el) return;
+    el.muted = !el.muted;
+    setPreviewMuted(el.muted);
+  };
 
   return (
     <motion.div
@@ -256,6 +258,8 @@ const ReelCard = ({
       exit={{ opacity: 0, scale: 0.9 }}
       transition={{ duration: 0.3 }}
       onClick={onClick}
+      onMouseEnter={handleEnter}
+      onMouseLeave={handleLeave}
       className="group relative aspect-[9/16] w-full rounded-3xl overflow-hidden bg-[#16161a] border border-white/10 hover:border-[var(--color-accent)]/60 hover:shadow-[0_0_35px_rgba(235,94,40,0.25)] transition-all duration-500 cursor-pointer select-none"
     >
       {/* Full Bleed Background Video */}
@@ -273,14 +277,26 @@ const ReelCard = ({
       {/* Gradient Overlay for Text Readability */}
       <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/30 to-black/20 pointer-events-none transition-opacity duration-300 group-hover:opacity-90" />
 
+      {/* Preview sound toggle (only while hovering) */}
+      {isHovered && (
+        <button
+          onClick={togglePreviewMute}
+          aria-label={previewMuted ? "Unmute preview" : "Mute preview"}
+          className="absolute bottom-4 right-4 z-20 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/80 border border-white/20 text-[11px] font-bold text-white hover:bg-[var(--color-accent)] transition-colors cursor-pointer"
+        >
+          {previewMuted ? <VolumeX size={14} /> : <Volume2 size={14} />}
+          <span>{previewMuted ? "Unmute" : "Mute"}</span>
+        </button>
+      )}
+
       {/* Category Pill Tag - Top Left */}
-      <div className="absolute top-3.5 left-3.5 bg-black/60 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-bold text-[var(--color-accent)] uppercase tracking-wider border border-white/15 shadow-md">
+      <div className="absolute top-3.5 left-3.5 bg-black/80 px-3 py-1 rounded-full text-[10px] font-bold text-[var(--color-accent)] uppercase tracking-wider border border-white/15 shadow-md">
         {video.category}
       </div>
 
       {/* Duration Badge - Top Right */}
       {video.duration && (
-        <div className="absolute top-3.5 right-3.5 bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] font-mono font-bold text-white/90 border border-white/15 shadow-md">
+        <div className="absolute top-3.5 right-3.5 bg-black/80 px-2.5 py-1 rounded-full text-[10px] font-mono font-bold text-white/90 border border-white/15 shadow-md">
           {video.duration}
         </div>
       )}

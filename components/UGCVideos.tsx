@@ -135,22 +135,32 @@ const UGCCard = ({
   onSelect: (video: UGCVideoItem) => void;
 }) => {
   const [isHovered, setIsHovered] = useState(false);
+  const [previewMuted, setPreviewMuted] = useState(true);
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     if (isHovered && videoRef.current) {
       const el = videoRef.current;
       el.muted = true;
+      setPreviewMuted(true);
       el.play().catch(() => {});
     }
   }, [isHovered]);
+
+  const togglePreviewMute = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    const el = videoRef.current;
+    if (!el) return;
+    el.muted = !el.muted;
+    setPreviewMuted(el.muted);
+  };
 
   return (
     <div
       onClick={() => onSelect(video)}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className="group relative flex-shrink-0 w-[240px] sm:w-[280px] md:w-[320px] aspect-[9/16] rounded-3xl overflow-hidden bg-[#16161a] border border-white/10 hover:border-[var(--color-accent)] hover:shadow-[0_0_35px_rgba(235,94,40,0.4)] transition-all duration-300 cursor-pointer select-none transform hover:-translate-y-1.5 will-change-transform"
+      className="group relative flex-shrink-0 w-[240px] sm:w-[280px] md:w-[320px] aspect-[9/16] rounded-3xl overflow-hidden bg-[#16161a] border border-white/10 hover:border-[var(--color-accent)] hover:shadow-[0_0_35px_rgba(235,94,40,0.4)] transition-all duration-300 cursor-pointer select-none hover:-translate-y-1.5"
     >
       {/* Background Poster Image (Loaded instantly for 100% butter-smooth 60fps marquee scrolling) */}
       <img
@@ -175,18 +185,30 @@ const UGCCard = ({
         />
       )}
 
+      {/* Preview sound toggle (only while hovering) */}
+      {isHovered && (
+        <button
+          onClick={togglePreviewMute}
+          aria-label={previewMuted ? "Unmute preview" : "Mute preview"}
+          className="absolute top-12 right-3.5 z-20 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/80 border border-white/20 text-[11px] font-bold text-white hover:bg-[var(--color-accent)] transition-colors cursor-pointer"
+        >
+          {previewMuted ? <VolumeX size={14} /> : <Volume2 size={14} />}
+          <span>{previewMuted ? "Unmute" : "Mute"}</span>
+        </button>
+      )}
+
       {/* Dark Gradient Overlay */}
       <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/35 to-black/20 pointer-events-none transition-opacity duration-300 group-hover:opacity-90" />
 
       {/* Tag Badge */}
-      <div className="absolute top-3.5 left-3.5 bg-black/70 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-bold text-[var(--color-accent)] uppercase tracking-wider border border-white/15 shadow-md flex items-center gap-1.5 z-10">
+      <div className="absolute top-3.5 left-3.5 bg-black/80 px-3 py-1 rounded-full text-[10px] font-bold text-[var(--color-accent)] uppercase tracking-wider border border-white/15 shadow-md flex items-center gap-1.5 z-10">
         <Flame size={11} className="text-[var(--color-accent)]" />
         <span>{video.tag}</span>
       </div>
 
       {/* Duration Badge */}
       {video.duration && (
-        <div className="absolute top-3.5 right-3.5 bg-black/70 backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] font-mono font-bold text-white/90 border border-white/15 shadow-md z-10">
+        <div className="absolute top-3.5 right-3.5 bg-black/80 px-2.5 py-1 rounded-full text-[10px] font-mono font-bold text-white/90 border border-white/15 shadow-md z-10">
           {video.duration}
         </div>
       )}
@@ -220,6 +242,26 @@ export const UGCVideos = () => {
   const [activeVideo, setActiveVideo] = useState<UGCVideoItem | null>(null);
   const [isMuted, setIsMuted] = useState<boolean>(false);
   const modalVideoRef = useRef<HTMLVideoElement>(null);
+  const marqueeRef = useRef<HTMLDivElement>(null);
+  const [marqueeVisible, setMarqueeVisible] = useState(false);
+
+  // Only animate the strip while it is on screen and the tab is visible
+  useEffect(() => {
+    const el = marqueeRef.current;
+    if (!el) return;
+    let onScreen = false;
+    const update = () => setMarqueeVisible(onScreen && !document.hidden);
+    const observer = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      update();
+    });
+    observer.observe(el);
+    document.addEventListener("visibilitychange", update);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", update);
+    };
+  }, []);
 
   // Open active video modal starting from currentTime = 0, unmuted
   const handleSelectVideo = (video: UGCVideoItem) => {
@@ -282,7 +324,7 @@ export const UGCVideos = () => {
       </div>
 
       {/* Marquee Wrapper with Left & Right Black Fade Overlays */}
-      <div className="relative w-full overflow-hidden py-4">
+      <div ref={marqueeRef} className="marquee-wrap relative w-full overflow-hidden py-4">
         {/* Left Black Fade Gradient */}
         <div className="absolute left-0 top-0 bottom-0 w-24 sm:w-40 md:w-56 bg-gradient-to-r from-[#121212] via-[#121212]/90 to-transparent z-20 pointer-events-none" />
 
@@ -290,7 +332,10 @@ export const UGCVideos = () => {
         <div className="absolute right-0 top-0 bottom-0 w-24 sm:w-40 md:w-56 bg-gradient-to-l from-[#121212] via-[#121212]/90 to-transparent z-20 pointer-events-none" />
 
         {/* Scrolling Track: Right to Left Loop & Pauses on Hover */}
-        <div className="animate-marquee-rtl gap-6 px-3">
+        <div
+          className="animate-marquee-rtl gap-6 px-3"
+          style={marqueeVisible ? undefined : { animationPlayState: "paused" }}
+        >
           {marqueeItems.map((item, index) => (
             <UGCCard
               key={`${item.id}-${index}`}

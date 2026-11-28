@@ -76,6 +76,16 @@ body:has(.gallery-page) .noise-bg {
   animation-play-state: paused;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-rtl {
+    animation: none;
+  }
+  /* Let people swipe through the reels instead of watching them move */
+  .marquee-wrap {
+    overflow-x: auto;
+  }
+}
+
 
 
 
