@@ -144,10 +144,20 @@ export const CombinedGallery = ({ files }: CombinedGalleryProps) => {
                   <div className="relative aspect-video sm:aspect-auto">
                     <video
                       src={file}
-                      autoPlay
                       loop
                       muted
                       playsInline
+                      preload="metadata"
+                      ref={(el) => {
+                        if (!el) return;
+                        // Only play while on screen, so it isn't decoding while you scroll elsewhere
+                        const observer = new IntersectionObserver(([entry]) => {
+                          if (entry.isIntersecting) el.play().catch(() => {});
+                          else el.pause();
+                        }, { threshold: 0.25 });
+                        observer.observe(el);
+                        return () => observer.disconnect();
+                      }}
                       className="w-full h-auto object-cover"
                     />
                     <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors flex items-center justify-center">

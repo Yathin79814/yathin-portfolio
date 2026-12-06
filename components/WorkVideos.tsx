@@ -355,15 +355,15 @@ export const WorkVideos = () => {
   };
 
   return (
-    <section id="work" className="py-24 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto relative z-10">
+    <section id="healthcare-reels" className="py-24 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto relative z-10">
       {/* Header matching video section 03 */}
       <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6 border-b border-white/10 pb-8">
         <div>
           <div className="text-xs font-bold uppercase tracking-widest text-[var(--color-accent)] mb-2">
-            03 — FEATURED WORK
+            ARCHIVE — HEALTHCARE AI
           </div>
           <h2 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#FFFCF2] tracking-tight flex items-center gap-3">
-            Real projects. Real impact.
+            More healthcare AI videos.
           </h2>
         </div>
         <p className="text-sm sm:text-base text-white/60 max-w-lg leading-relaxed font-normal">

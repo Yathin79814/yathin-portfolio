@@ -5,6 +5,8 @@ import { Preloader } from "@/components/Preloader";
 import { Hero } from "@/components/Hero";
 import { ToolMarquee } from "@/components/ToolMarquee";
 import { Services } from "@/components/Services";
+import { LatestWork } from "@/components/LatestWork";
+import { Testimonials } from "@/components/Testimonials";
 import { WorkVideos } from "@/components/WorkVideos";
 import { UGCVideos } from "@/components/UGCVideos";
 import { About } from "@/components/About";
@@ -46,6 +48,8 @@ export default async function Home() {
       <div className="relative bg-transparent z-20 pt-6 pb-12">
         <ToolMarquee />
         <Services />
+        <LatestWork />
+        <Testimonials />
         <WorkVideos />
         <UGCVideos />
         <About />

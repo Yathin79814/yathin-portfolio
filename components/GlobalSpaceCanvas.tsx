@@ -37,16 +37,16 @@ export const GlobalSpaceCanvas = () => {
       return;
     }
 
-    // Caps pixel ratio to max 1.5 to guarantee 60fps on Retina displays
+    // Stars are soft blobs, so 1x pixel ratio looks the same and halves fill cost on Retina
     renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+    renderer.setPixelRatio(1);
 
     // Master Space Group
     const spaceGroup = new THREE.Group();
     scene.add(spaceGroup);
 
-    // Optimized Starfield: 3,500 Stars for ultra-smooth scrolling
-    const starCount = 3500;
+    // Starfield
+    const starCount = 2500;
     const starGeometry = new THREE.BufferGeometry();
     const starPositions = new Float32Array(starCount * 3);
     const starColors = new Float32Array(starCount * 3);
@@ -149,16 +149,22 @@ export const GlobalSpaceCanvas = () => {
 
     window.addEventListener("resize", handleResize);
 
-    // Animation Loop
+    // Animation loop: the drift is slow, so 30fps looks the same and frees the GPU
+    // for scrolling and video. Reduced-motion users get a single still frame.
     let animationFrameId: number;
-    let clock = new THREE.Clock();
+    const clock = new THREE.Clock();
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const frameInterval = 1000 / 30;
+    let lastFrame = 0;
 
-    const animate = () => {
+    const animate = (now = 0) => {
       animationFrameId = requestAnimationFrame(animate);
+      if (now - lastFrame < frameInterval) return;
+      lastFrame = now;
       const elapsedTime = clock.getElapsedTime();
 
-      // Ultra-smooth lerping
-      currentScroll += (targetScroll - currentScroll) * 0.08;
+      // Ultra-smooth lerping (stronger step at 30fps keeps the same feel)
+      currentScroll += (targetScroll - currentScroll) * 0.15;
 
       spaceGroup.rotation.y = elapsedTime * 0.012 + currentScroll * Math.PI * 0.3;
       spaceGroup.rotation.x = elapsedTime * 0.006 + targetY * 0.05;
@@ -170,7 +176,11 @@ export const GlobalSpaceCanvas = () => {
       renderer.render(scene, camera);
     };
 
-    animate();
+    if (reduceMotion) {
+      renderer.render(scene, camera);
+    } else {
+      animate();
+    }
 
     return () => {
       window.removeEventListener("mousemove", handleMouseMove);

@@ -110,13 +110,20 @@ export const Achievements = () => {
                     {!videoError[idx] ? (
                       <video
                         src={item.mediaSrc}
-                        autoPlay
                         loop
                         muted
                         playsInline
                         preload="metadata"
                         ref={(el) => {
-                          if (el) el.muted = true; // Programmatic override
+                          if (!el) return;
+                          el.muted = true; // Programmatic override
+                          // Only play while on screen, so it isn't decoding while you scroll elsewhere
+                          const observer = new IntersectionObserver(([entry]) => {
+                            if (entry.isIntersecting) el.play().catch(() => {});
+                            else el.pause();
+                          }, { threshold: 0.25 });
+                          observer.observe(el);
+                          return () => observer.disconnect();
                         }}
                         onEnded={(e) => {
                           e.currentTarget.currentTime = 0;
