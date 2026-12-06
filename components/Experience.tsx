@@ -130,10 +130,10 @@ const campusExperiences: CampusExperienceItem[] = [
 
 export const Experience = () => {
   return (
-    <section id="experience" className="py-28 px-4 sm:px-6 md:px-12 max-w-6xl mx-auto relative z-10">
+    <section id="experience" className="py-14 md:py-16 px-4 sm:px-6 md:px-12 max-w-6xl mx-auto relative z-10">
 
       {/* Section Header */}
-      <div className="relative mb-20 text-center">
+      <div className="relative mb-14 text-center">
         {/* Outlined watermark word behind the headline */}
         <div
           aria-hidden
@@ -192,7 +192,7 @@ export const Experience = () => {
       </div>
 
       {/* Vertical Alternating Timeline Container */}
-      <div className="relative mb-28">
+      <div className="relative mb-16">
 
         {/* Central Vertical Timeline Line */}
         <div className="absolute left-4 md:left-1/2 top-4 bottom-4 w-1 -translate-x-1/2 bg-gradient-to-b from-[var(--color-accent)] via-[#F2A65A] to-[var(--color-accent)] shadow-[0_0_25px_rgba(235,94,40,0.9)] rounded-full z-10" />
@@ -262,7 +262,7 @@ export const Experience = () => {
       </div>
 
       {/* Campus & Leadership Section */}
-      <div className="mt-24 pt-16 border-t border-white/10">
+      <div className="mt-14 pt-12 border-t border-white/10">
         <div className="text-center mb-12">
           <h3 className="text-2xl sm:text-3xl font-bold text-[#FFFCF2] mb-3">
             Campus & Leadership Roles

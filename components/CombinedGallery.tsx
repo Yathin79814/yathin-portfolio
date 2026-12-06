@@ -87,7 +87,7 @@ export const CombinedGallery = ({ files }: CombinedGalleryProps) => {
   };
 
   return (
-    <section id="gallery" className="py-32 px-6 md:px-12 max-w-7xl mx-auto relative z-10 border-t border-white/5">
+    <section id="gallery" className="py-14 md:py-16 px-6 md:px-12 max-w-7xl mx-auto relative z-10 border-t border-white/5">
       <div className="mb-16 text-center md:text-left flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div>
           <h2 className="text-4xl md:text-5xl font-bold mb-4">Gallery</h2>

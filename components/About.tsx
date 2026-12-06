@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 
 export const About = () => {
   return (
-    <section id="about" className="py-24 px-6 md:px-12 max-w-4xl mx-auto text-center relative z-10">
+    <section id="about" className="py-14 md:py-16 px-6 md:px-12 max-w-4xl mx-auto text-center relative z-10">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}

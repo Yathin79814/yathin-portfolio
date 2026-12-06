@@ -306,7 +306,7 @@ export const UGCVideos = () => {
   const marqueeItems = [...ugcVideos, ...ugcVideos];
 
   return (
-    <section id="ugc-videos" className="py-24 relative z-10 overflow-hidden bg-transparent">
+    <section id="ugc-videos" className="py-14 md:py-16 relative z-10 overflow-hidden bg-transparent">
       {/* Header */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 mb-12 border-b border-white/10 pb-8 flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div>

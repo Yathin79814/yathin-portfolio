@@ -46,13 +46,13 @@ export const Achievements = () => {
   };
 
   return (
-    <section id="achievements" className="py-32 px-6 md:px-12 max-w-7xl mx-auto relative z-10">
-      <div className="mb-24 text-center">
+    <section id="achievements" className="py-14 md:py-16 px-6 md:px-12 max-w-7xl mx-auto relative z-10">
+      <div className="mb-12 text-center">
         <h2 className="text-4xl md:text-5xl font-bold mb-4">Milestones & Achievements</h2>
         <p className="text-[var(--color-secondary)] text-lg">Measurable impact beyond the screen.</p>
       </div>
 
-      <div className="space-y-32">
+      <div className="space-y-16">
         {achievements.map((item, idx) => {
           const Icon = item.icon;
           const isEven = idx % 2 === 0;

@@ -53,7 +53,7 @@ const languages = ["English", "Telugu (Native)", "Hindi"];
 
 export const Skills = () => {
   return (
-    <section id="skills" className="py-24 px-6 md:px-12 max-w-7xl mx-auto relative z-10">
+    <section id="skills" className="py-14 md:py-16 px-6 md:px-12 max-w-7xl mx-auto relative z-10">
       <h2 className="text-3xl md:text-5xl font-bold mb-16 text-[#FFFCF2] text-center">Core Expertise</h2>
       
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">

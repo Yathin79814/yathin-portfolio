@@ -197,7 +197,7 @@ export const LatestWork = () => {
   }, [openItem]);
 
   return (
-    <section id="work" className="py-24 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto relative z-10">
+    <section id="work" className="py-14 md:py-16 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto relative z-10">
       <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6 border-b border-white/10 pb-8">
         <div>
           <div className="text-xs font-bold uppercase tracking-widest text-[var(--color-accent)] mb-2">

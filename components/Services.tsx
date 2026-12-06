@@ -5,7 +5,7 @@ import { Sparkles, TrendingUp, Search, CheckCircle2, ArrowUpRight } from "lucide
 
 export const Services = () => {
   return (
-    <section id="services" className="relative py-24 px-4 sm:px-6 lg:px-12 bg-transparent z-20">
+    <section id="services" className="relative py-14 md:py-16 px-4 sm:px-6 lg:px-12 bg-transparent z-20">
       <div className="max-w-7xl mx-auto">
         
         {/* Section Header */}

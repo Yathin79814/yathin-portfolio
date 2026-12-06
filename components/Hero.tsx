@@ -120,18 +120,23 @@ export const Hero = () => {
           {/* Subtle Ambient Glow Disk Behind Avatar Head */}
           <div className="absolute top-10 right-12 w-[380px] h-[380px] sm:w-[480px] sm:h-[480px] rounded-full bg-gradient-to-tr from-[var(--color-accent)]/20 via-purple-600/15 to-transparent blur-[110px] pointer-events-none" />
 
-          {/* Avatar Image with Bottom Gradient Fade blending smoothly into dark background */}
-          <div className="relative w-full max-w-lg sm:max-w-xl h-[500px] sm:h-[620px] lg:h-[700px] flex items-end justify-center pointer-events-none overflow-hidden">
+          {/* Avatar fades to transparent at the bottom (a mask, not a colored overlay),
+              so it blends into the star background with no visible box */}
+          <div
+            className="relative w-full max-w-lg sm:max-w-xl h-[500px] sm:h-[620px] lg:h-[700px] flex items-end justify-center pointer-events-none"
+            style={{
+              maskImage: "linear-gradient(to bottom, black 62%, transparent 96%)",
+              WebkitMaskImage: "linear-gradient(to bottom, black 62%, transparent 96%)",
+            }}
+          >
             <Image
               src="/yathin-hero.png"
               alt="Yathin - AI Content Engineer"
               fill
               priority
               sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-contain object-bottom filter brightness-105 contrast-105"
+              className="object-contain object-bottom brightness-105 contrast-105"
             />
-            {/* Smooth bottom blend overlay */}
-            <div className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-[#121212] via-[#121212]/80 to-transparent pointer-events-none" />
           </div>
         </motion.div>
 

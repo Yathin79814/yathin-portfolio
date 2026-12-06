@@ -1,47 +1,66 @@
-import { Quote } from "lucide-react";
-import { clientNames, testimonials } from "@/lib/testimonials";
+/* eslint-disable @next/next/no-img-element */
+import { Star } from "lucide-react";
+import { clients, reviews } from "@/lib/testimonials";
 
+// Server component: only approved reviews reach the live site. In `next dev`, unapproved
+// drafts are also shown (marked "Draft") so the layout can be previewed locally.
 export const Testimonials = () => {
-  const approved = testimonials.filter((t) => t.approved && t.quote);
+  const preview = process.env.NODE_ENV === "development";
+  const shown = reviews.filter((r) => r.quote && (r.approved || preview));
+  // No heading over an empty grid: the section appears once the first review is approved
+  if (!shown.length) return null;
 
   return (
-    <section id="testimonials" className="py-20 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto relative z-10">
-      <div className="text-center mb-12">
-        <div className="text-xs font-bold uppercase tracking-widest text-[var(--color-accent)] mb-3">CLIENTS</div>
-        <h2 className="text-3xl sm:text-5xl font-extrabold text-[#FFFCF2] tracking-tight">
-          {approved.length ? "What clients say" : "Brands I've worked with"}
-        </h2>
-      </div>
+    <section id="testimonials" className="py-14 md:py-16 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto relative z-10">
+      <h2 className="text-3xl sm:text-5xl font-extrabold text-[#FFFCF2] tracking-tight mb-10">
+        Reviews from brands I&apos;ve worked for
+      </h2>
 
-      <div className="flex flex-wrap items-center justify-center gap-x-12 gap-y-4 mb-14">
-        {clientNames.map((name) => (
-          <span key={name} className="text-xl sm:text-2xl font-extrabold tracking-tight text-white/45">
-            {name}
-          </span>
-        ))}
-      </div>
-
-      {approved.length > 0 && (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {approved.map((t) => (
-            <figure
-              key={t.client}
-              className="flex flex-col justify-between bg-white/[0.04] border border-white/10 rounded-3xl p-7"
-            >
-              <div>
-                <Quote size={22} className="text-[var(--color-accent)] mb-4" />
-                <blockquote className="text-base text-[#FFFCF2]/90 leading-relaxed">“{t.quote}”</blockquote>
+      <div className="columns-1 md:columns-2 lg:columns-3 gap-6 [&>*]:mb-6 [&>*]:break-inside-avoid">
+        {shown.map((r) => {
+          const client = clients.find((c) => c.name === r.client);
+          const subtitle = r.name ? [r.role, r.client].filter(Boolean).join(", ") : "";
+          return (
+            <figure key={r.client} className="p-6 rounded-2xl bg-white/[0.04] border border-white/10">
+              <div className="flex items-center justify-between gap-3 mb-5">
+                {client && (
+                  <div
+                    className={`h-11 px-3 rounded-lg flex items-center ${
+                      client.tile === "light" ? "bg-white" : "bg-[#080f15] border border-white/10"
+                    }`}
+                  >
+                    <img src={client.logo} alt={client.name} className="h-7 w-auto max-w-[150px] object-contain" />
+                  </div>
+                )}
+                {!r.approved && (
+                  <span className="px-2 py-0.5 rounded-full bg-amber-400/15 border border-amber-400/40 text-amber-300 text-[10px] font-bold uppercase tracking-wider">
+                    Draft
+                  </span>
+                )}
               </div>
-              <figcaption className="mt-6 pt-5 border-t border-white/10">
-                {t.name && <div className="text-sm font-bold text-[#FFFCF2]">{t.name}</div>}
-                <div className="text-xs text-[var(--color-secondary)]">
-                  {[t.role, t.client].filter(Boolean).join(", ")}
-                </div>
-              </figcaption>
+
+              <div className="flex items-center gap-1 mb-3" aria-label={`${r.rating} out of 5 stars`}>
+                {[1, 2, 3, 4, 5].map((i) => (
+                  <Star
+                    key={i}
+                    size={18}
+                    className={i <= r.rating ? "fill-[#FBBC05] text-[#FBBC05]" : "fill-white/10 text-white/10"}
+                  />
+                ))}
+              </div>
+
+              <blockquote className="text-[15px] text-[#FFFCF2]/85 leading-relaxed">{r.quote}</blockquote>
+
+              {(r.name || r.date) && (
+                <figcaption className="mt-5 pt-4 border-t border-white/10">
+                  {r.name && <div className="text-sm font-bold text-[#FFFCF2]">{r.name}</div>}
+                  <div className="text-xs text-white/50">{[subtitle, r.date].filter(Boolean).join(" · ")}</div>
+                </figcaption>
+              )}
             </figure>
-          ))}
-        </div>
-      )}
+          );
+        })}
+      </div>
     </section>
   );
 };

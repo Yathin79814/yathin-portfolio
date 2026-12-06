@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 
 export const CTA = () => {
   return (
-    <section id="contact" className="py-32 px-6 md:px-12 text-center relative z-10">
+    <section id="contact" className="py-14 md:py-16 px-6 md:px-12 text-center relative z-10">
       <motion.div
         initial={{ opacity: 0, scale: 0.95 }}
         whileInView={{ opacity: 1, scale: 1 }}

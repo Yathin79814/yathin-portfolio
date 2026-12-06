@@ -47,9 +47,9 @@ export default async function Home() {
       
       <div className="relative bg-transparent z-20 pt-6 pb-12">
         <ToolMarquee />
-        <Services />
         <LatestWork />
         <Testimonials />
+        <Services />
         <WorkVideos />
         <UGCVideos />
         <About />

@@ -9,7 +9,7 @@ interface VideoItem {
   title: string;
   desc: string;
   src: string;
-  category: "Hinglish" | "Telugu" | "Healthcare AI" | "Promotional Ads" | "Gen-AI Shorts";
+  category: "Healthcare AI" | "Promotional Ads" | "Gen-AI Shorts";
   tags: string[];
   duration?: string;
 }
@@ -24,15 +24,6 @@ const videoData: VideoItem[] = [
     category: "Healthcare AI",
     tags: ["Healthcare AI", "Oncology"],
     duration: "1:15"
-  },
-  {
-    id: "hinglish-1",
-    title: "Knee Joint Rehabilitation & Care",
-    desc: "AI video campaign explaining joint rehabilitation, scripted with Claude and voiced in Hinglish with CapCut motion editing.",
-    src: "/videos/influx/knee_hinglish_2.mp4",
-    category: "Hinglish",
-    tags: ["Hinglish", "Orthopedics"],
-    duration: "0:45"
   },
   {
     id: "promo-1",
@@ -51,15 +42,6 @@ const videoData: VideoItem[] = [
     category: "Gen-AI Shorts",
     tags: ["Gen-AI Commercial", "Diffusion"],
     duration: "0:30"
-  },
-  {
-    id: "telugu-1",
-    title: "Diabetes Awareness & Daily Prevention",
-    desc: "Regional AI video campaign on diabetes management created for South Indian patient outreach.",
-    src: "/videos/influx/diabetes_telugu_1.mp4",
-    category: "Telugu",
-    tags: ["Telugu", "Diabetes Care"],
-    duration: "1:05"
   },
   {
     id: "health-4",
@@ -96,24 +78,6 @@ const videoData: VideoItem[] = [
     category: "Healthcare AI",
     tags: ["Healthcare AI", "Cardiology"],
     duration: "1:10"
-  },
-  {
-    id: "hinglish-2",
-    title: "Knee Replacement & Therapy Guide",
-    desc: "Short-form patient education video breaking down knee replacement steps using Higgsfield visuals & HeyGen AI.",
-    src: "/videos/influx/knee_hinglish_3.mp4",
-    category: "Hinglish",
-    tags: ["Hinglish", "Knee Care"],
-    duration: "0:50"
-  },
-  {
-    id: "telugu-2",
-    title: "Knee Health & Joint Recovery",
-    desc: "AI voiceover & vertical motion graphics explaining joint therapy options in regional Telugu.",
-    src: "/videos/influx/knee_telugu_2.mp4",
-    category: "Telugu",
-    tags: ["Telugu", "Orthopedics"],
-    duration: "0:48"
   },
   {
     id: "health-3",
@@ -203,9 +167,6 @@ const posterFor = (src: string) =>
   `/videos/posters/${src.split("/").pop()!.replace(/\.mp4$/, ".jpg")}`;
 
 const categories = [
-  "All",
-  "Hinglish",
-  "Telugu",
   "Healthcare AI",
   "Promotional Ads",
   "Gen-AI Shorts"
@@ -326,16 +287,14 @@ const ReelCard = ({
 };
 
 export const WorkVideos = () => {
-  const [activeCategory, setActiveCategory] = useState<typeof categories[number]>("All");
+  const [activeCategory, setActiveCategory] = useState<typeof categories[number]>("Healthcare AI");
   const [modalVideo, setModalVideo] = useState<VideoItem | null>(null);
   const [isMuted, setIsMuted] = useState(false);
   
   // Display initial 2 rows (8 videos for 4-column layout)
   const [visibleCount, setVisibleCount] = useState<number>(8);
 
-  const filteredVideos = activeCategory === "All"
-    ? videoData
-    : videoData.filter((v) => v.category === activeCategory);
+  const filteredVideos = videoData.filter((v) => v.category === activeCategory);
 
   const displayedVideos = filteredVideos.slice(0, visibleCount);
   const hasMore = visibleCount < filteredVideos.length;
@@ -350,12 +309,11 @@ export const WorkVideos = () => {
   };
 
   const getCategoryCount = (cat: typeof categories[number]) => {
-    if (cat === "All") return videoData.length;
     return videoData.filter((v) => v.category === cat).length;
   };
 
   return (
-    <section id="healthcare-reels" className="py-24 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto relative z-10">
+    <section id="healthcare-reels" className="py-14 md:py-16 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto relative z-10">
       {/* Header matching video section 03 */}
       <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6 border-b border-white/10 pb-8">
         <div>
@@ -367,7 +325,7 @@ export const WorkVideos = () => {
           </h2>
         </div>
         <p className="text-sm sm:text-base text-white/60 max-w-lg leading-relaxed font-normal">
-          A selection of featured work spanning healthcare AI videos, high-converting commercial reels, Hinglish/Telugu campaigns, and motion editing.
+          Earlier work: healthcare AI explainers, promotional ads and Gen-AI shorts.
         </p>
       </div>
 
