@@ -8,4 +8,4 @@ export const SITE_URL =
 export const SITE_NAME = "Damalla Yathin";
 export const SITE_TITLE = "Damalla Yathin | AI Content Engineer & Short-Form Video Producer";
 export const SITE_DESCRIPTION =
-  "Portfolio of Damalla Yathin — AI content engineer and short-form video producer. 60+ AI healthcare videos for Influx Health, founder of the 30K+ @designpreneurss community.";
+  "Portfolio of Damalla Yathin — AI content engineer and short-form video producer. 200+ AI healthcare videos in 4 months for Influx Health, founder of the 30K+ @designpreneurss community.";

@@ -76,7 +76,7 @@ export default function ResumePage() {
             Professional Summary
           </h2>
           <p className="text-sm sm:text-base text-white/80 leading-relaxed print:text-black">
-            AI Content Engineer with a track record of producing high-volume, on-brand short-form video at scale. Delivered 60+ AI-generated videos for healthcare and education clients in under one month, sustaining a 5–10 video/day production pace using Higgsfield, HeyGen, CapCut, and Claude. Grew <span className="text-white font-semibold print:text-black">designpreneurss</span> to 30,000+ organic followers through trend-driven reels and consistent brand storytelling.
+            AI Content Engineer with a track record of producing high-volume, on-brand short-form video at scale. Delivered 200+ AI-generated videos for healthcare and education clients in the last 4 months, sustaining a 5–10 video/day production pace using Higgsfield, HeyGen, CapCut, and Claude. Grew <span className="text-white font-semibold print:text-black">designpreneurss</span> to 30,000+ organic followers through trend-driven reels and consistent brand storytelling.
           </p>
         </section>
 
@@ -99,7 +99,7 @@ export default function ResumePage() {
                 AI Content Engineer (Short-Form Creative Content)
               </p>
               <ul className="list-disc list-outside ml-4 space-y-1.5 text-xs sm:text-sm text-white/75 print:text-black/90">
-                <li>Produced 60+ short-form AI videos for healthcare and educational-support clients within one month, sustaining a 5–10 video/day production pace.</li>
+                <li>Produced 200+ short-form AI videos for healthcare and educational-support clients in the last 4 months, sustaining a 5–10 video/day production pace.</li>
                 <li>Architected an end-to-end AI video pipeline spanning Higgsfield for generation, HeyGen for avatar and voiceover, and CapCut with motion design for editing and polish.</li>
                 <li>Scripted and structured ideation-to-storyboard workflows using Claude to accelerate production timelines.</li>
                 <li>Delivered vertical, caption-ready videos with consistent branding across specialties, meeting healthcare-compliant messaging standards.</li>

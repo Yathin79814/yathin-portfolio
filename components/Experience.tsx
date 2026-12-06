@@ -41,7 +41,7 @@ const workExperiences: WorkExperienceItem[] = [
     duration: "Jul 2026 – Present",
     icon: Video,
     bullets: [
-      "Produced 60+ short-form AI videos for healthcare and educational-support clients within one month, sustaining a 5–10 video/day production pace.",
+      "Produced 200+ short-form AI videos for healthcare and educational-support clients in the last 4 months, sustaining a 5–10 video/day production pace.",
       "Architected an end-to-end AI video pipeline spanning Higgsfield for generation, HeyGen for avatar and voiceover, and CapCut with motion design for editing and polish.",
       "Scripted and structured ideation-to-storyboard workflows using Claude to accelerate production timelines.",
       "Delivered vertical, caption-ready videos with consistent branding across specialties, meeting healthcare-compliant messaging standards."
@@ -167,7 +167,7 @@ export const Experience = () => {
         {/* Impact stat strip */}
         <div className="relative mt-12 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 max-w-4xl mx-auto">
           {[
-            { value: "60+", label: "AI videos in one month" },
+            { value: "200+", label: "AI videos in 4 months" },
             { value: "5–10", label: "videos shipped per day" },
             { value: "30K+", label: "organic followers built" },
             { value: "3", label: "companies, 6 campus roles" },

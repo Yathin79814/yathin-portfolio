@@ -20,7 +20,7 @@ export const About = () => {
         </p>
         
         <p className="text-lg text-white/60 leading-relaxed mb-12">
-          I've founded and grown designpreneurss to an organic community of 30,000+ followers. Having delivered 60+ AI videos for healthcare and education clients at Influx Health (sustaining a 5–10 video/day pace), my focus is on driving measurable engagement and scaling high-converting video pipelines.
+          I've founded and grown designpreneurss to an organic community of 30,000+ followers. Having delivered 200+ AI videos in the last 4 months for healthcare and education clients at Influx Health (sustaining a 5–10 video/day pace), my focus is on driving measurable engagement and scaling high-converting video pipelines.
         </p>
       </motion.div>
     </section>

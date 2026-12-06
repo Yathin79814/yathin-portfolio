@@ -24,7 +24,7 @@ export default function Image() {
         </div>
         <div style={{ fontSize: 96, fontWeight: 800, marginTop: 24 }}>Damalla Yathin</div>
         <div style={{ fontSize: 36, color: "rgba(255,252,242,0.7)", marginTop: 24, maxWidth: 900 }}>
-          60+ AI healthcare videos · 30K+ organic community · Higgsfield, HeyGen & Claude pipelines
+          200+ AI videos in 4 months · 30K+ organic community · Higgsfield, HeyGen & Claude pipelines
         </div>
       </div>
     ),

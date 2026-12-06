@@ -35,7 +35,7 @@ export const Overlay = ({ scrollYProgress }: OverlayProps) => {
 
       <motion.div style={{ opacity: op3, y: y3 }} className="absolute">
         <h2 className="text-4xl md:text-6xl font-bold leading-tight mb-4 text-[#FFFCF2]">Higgsfield · HeyGen · Claude · CapCut</h2>
-        <p className="text-xl md:text-2xl text-[var(--color-secondary)]">60+ AI Videos Produced at Scale.</p>
+        <p className="text-xl md:text-2xl text-[var(--color-secondary)]">200+ AI Videos Produced in 4 Months.</p>
       </motion.div>
 
       <motion.div style={{ opacity: op4, y: y4 }} className="absolute">
