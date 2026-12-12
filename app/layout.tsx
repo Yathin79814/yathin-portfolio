@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Anton, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { CursorGlow } from "@/components/CursorGlow";
 import { SocialDock } from "@/components/SocialDock";
@@ -7,6 +7,9 @@ import { Navbar } from "@/components/Navbar";
 import { SITE_URL, SITE_NAME, SITE_TITLE, SITE_DESCRIPTION } from "@/lib/site";
 
 const inter = Inter({ subsets: ["latin"] });
+// Display + mono faces for the hero and navbar
+const anton = Anton({ subsets: ["latin"], weight: "400", variable: "--font-anton" });
+const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jbmono" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -48,7 +51,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${inter.className} bg-[#121212] text-[#FFFCF2] antialiased`}>
+      <body className={`${inter.className} ${anton.variable} ${jetbrainsMono.variable} bg-[#121212] text-[#FFFCF2] antialiased`}>
         <div className="noise-bg" />
         <Navbar />
         <CursorGlow />

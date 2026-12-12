@@ -274,9 +274,6 @@ const ReelCard = ({
         <h3 className="text-base font-extrabold text-[#FFFCF2] leading-snug mb-1.5 group-hover:text-[var(--color-accent)] transition-colors drop-shadow-md">
           {video.title}
         </h3>
-        <p className="text-xs text-[#CCC5B9]/90 leading-relaxed line-clamp-2 font-normal">
-          {video.desc}
-        </p>
         <div className="mt-3 flex items-center gap-1.5 text-[10px] font-bold tracking-widest text-[var(--color-accent)] uppercase">
           <span>Click to play full video</span>
           <Maximize2 size={10} />
@@ -437,12 +434,6 @@ export const WorkVideos = () => {
                 />
               </div>
 
-              {/* Modal Description */}
-              <div className="p-4 bg-white/[0.02]">
-                <p className="text-xs text-[var(--color-secondary)] leading-relaxed">
-                  {modalVideo.desc}
-                </p>
-              </div>
             </motion.div>
           </motion.div>
         )}

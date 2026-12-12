@@ -225,9 +225,6 @@ const UGCCard = ({
         <h3 className="text-base font-extrabold text-[#FFFCF2] leading-tight mb-1.5 group-hover:text-[var(--color-accent)] transition-colors drop-shadow-md">
           {video.title}
         </h3>
-        <p className="text-xs text-[#CCC5B9]/90 leading-relaxed line-clamp-2 font-normal">
-          {video.desc}
-        </p>
 
         <div className="mt-3 flex items-center gap-1.5 text-[10px] font-bold tracking-widest text-[var(--color-accent)] uppercase">
           <span>Click to Play Unmuted</span>
@@ -433,11 +430,8 @@ export const UGCVideos = () => {
                 />
               </div>
 
-              {/* Modal Footer Description */}
-              <div className="p-4 bg-white/[0.03] border-t border-white/10 flex items-center justify-between gap-4">
-                <p className="text-xs text-[#CCC5B9] font-normal leading-relaxed line-clamp-2">
-                  {activeVideo.desc}
-                </p>
+              {/* Modal Footer */}
+              <div className="p-4 bg-white/[0.03] border-t border-white/10 flex items-center justify-end gap-4">
 
                 <button
                   onClick={handleRestart}

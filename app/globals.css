@@ -89,3 +89,15 @@ body:has(.gallery-page) .noise-bg {
 
 
 
+
+/* Hero word band: two identical rows, slide one row's width for a seamless loop */
+@keyframes word-marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+.word-marquee {
+  animation: word-marquee 40s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .word-marquee { animation: none; }
+}

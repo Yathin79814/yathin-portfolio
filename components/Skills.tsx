@@ -49,7 +49,7 @@ const skillGroups = [
   }
 ];
 
-const languages = ["English", "Telugu (Native)", "Hindi"];
+const languages = ["English", "తెలుగు", "हिन्दी"];
 
 export const Skills = () => {
   return (

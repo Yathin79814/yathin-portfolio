@@ -49,3 +49,6 @@ Node_modul
 /college work/
 /linkedin-video.mp4
 /ChatGPT Image*.png
+
+# Removed gallery photos (kept locally, no longer part of the site)
+/public/work/

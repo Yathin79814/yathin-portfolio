@@ -174,10 +174,9 @@ const LatestCard = ({ item, onOpen }: { item: LatestItem; onOpen: () => void }) 
       </div>
 
       <div className="pt-5 px-1">
-        <h3 className="text-lg font-extrabold text-[#FFFCF2] leading-snug mb-2 group-hover:text-[var(--color-accent)] transition-colors">
+        <h3 className="text-lg font-extrabold text-[#FFFCF2] leading-snug group-hover:text-[var(--color-accent)] transition-colors">
           {item.title}
         </h3>
-        <p className="text-sm text-[var(--color-secondary)]/90 leading-relaxed">{item.desc}</p>
       </div>
     </article>
   );
@@ -271,7 +270,6 @@ export const LatestWork = () => {
               <div className={`relative w-full bg-black ${openItem.format === "4:5" ? "aspect-[4/5]" : "aspect-[9/16]"} max-h-[70vh]`}>
                 <video src={srcFor(openItem.id)} controls autoPlay playsInline className="w-full h-full object-contain" />
               </div>
-              <p className="p-4 text-xs text-[var(--color-secondary)] leading-relaxed overflow-y-auto">{openItem.desc}</p>
             </div>
           </motion.div>
         )}
